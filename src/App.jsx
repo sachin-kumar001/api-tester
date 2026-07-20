@@ -2,10 +2,11 @@ import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import ApiTesterPage from './pages/ApiTesterPage'
 import AuthPage from './pages/AuthPage'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { WorkspaceProvider } from './context/WorkspaceContext'
 import './App.css'
 
 function AppContent() {
-  const { user, logout, loading, authMode } = useAuth()
+  const { user, logout, loading } = useAuth()
 
   if (loading) {
     return (
@@ -64,12 +65,15 @@ function AppContent() {
   )
 }
 
+
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AppContent />
-      </BrowserRouter>
+      <WorkspaceProvider>
+        <BrowserRouter>
+          <AppContent />
+        </BrowserRouter>
+      </WorkspaceProvider>
     </AuthProvider>
   )
 }

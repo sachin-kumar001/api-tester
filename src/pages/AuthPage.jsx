@@ -65,6 +65,7 @@ function AuthPage() {
 
       const res = await signup(name, email, password)
       if (res.success) {
+        console.log("this is signup", res);
         setSuccessMsg('Account created successfully! Redirecting...')
         setTimeout(() => {
           navigate('/')
@@ -73,7 +74,8 @@ function AuthPage() {
         setErrorMsg(res.error || 'Failed to register.')
       }
     } else {
-      const res = await login(email, password)
+      const res = await login(email, password);
+      console.log("this is login", res);
       if (res.success) {
         setSuccessMsg('Signed in successfully! Redirecting...')
         setTimeout(() => {
