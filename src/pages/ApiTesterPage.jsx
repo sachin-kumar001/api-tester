@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import CodeGenerator from '../components/CodeGenerator'
+import DocGenerator from '../components/DocGenerator'
 import KeyValueEditor from '../components/KeyValueEditor'
 import {
   buildHttpErrorInfo,
@@ -403,6 +404,7 @@ function ApiTesterPage() {
             </div>
 
             <CodeGenerator request={lastSuccessfulRequest} />
+            <DocGenerator request={lastSuccessfulRequest} response={response} />
           </div>
         )}
       </section>
